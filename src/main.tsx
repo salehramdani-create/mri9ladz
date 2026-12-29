@@ -29,17 +29,17 @@ function App(){
     <label className="navlink"><Globe size={16}/><select aria-label={tr("Language")} className="bg-transparent [&>option]:text-ink" value={lang} onChange={e=>setL(+e.target.value)}><option value="0">English</option><option value="1">Français</option><option value="2">العربية</option></select></label>
     {user?<details className="relative"><summary className="navlink cursor-pointer list-none"><span className="grid size-7 place-items-center rounded-full bg-royal">{user.name[0]}</span>{user.name}</summary>
      <div className="menu"><Link className="navlink" to={user.role==='admin'?'/admin':`/${user.role}/dashboard`}><LayoutDashboard size={16}/>{tr("Dashboard")}</Link><button className="navlink" onClick={()=>setDb(d=>({...d,me:''}))}><LogOut size={16}/>{tr("Log out")}</button></div></details>
-    :<><NavLink className="navlink" to="/login">{tr("Log in")}</NavLink><NavLink className="navlink" to="/register">{tr("Register")}</NavLink><Link className="btn" to="/register">{tr("Become a provider")}</Link></>}
+    :<><NavLink className="navlink" to="/login">{tr("Log in")}</NavLink><NavLink className="navlink" to="/register">{tr("Register")}</NavLink><Link className="btn" to="/register?role=provider">{tr("Become a provider")}</Link></>}
    </div></nav></header>
   {note&&<div role="status" className="bg-deep text-white p-3 text-center">{tr(note)} <button className="underline ms-3" onClick={()=>setNote('')}>{tr("Dismiss")}</button></div>}
   <main key={loc.pathname} className="mx-auto max-w-6xl p-4 py-8"><Routes>
    <Route path="/" element={<Home/>}/><Route path="/services" element={<Services key={loc.key}/>}/><Route path="/provider/:id" element={<Profile/>}/>
-   <Route path="/login" element={<Auth key="in"/>}/><Route path="/register" element={<Auth key="up" signup/>}/>
+   <Route path="/login" element={<Auth key="in"/>}/><Route path="/register" element={<Auth key={'up'+loc.search} signup/>}/>
    <Route path="/customer/dashboard" element={<Guard role="customer"><Dashboard/></Guard>}/>
    <Route path="/provider/dashboard" element={<Guard role="provider"><Dashboard/></Guard>}/>
    <Route path="/provider/profile" element={<Guard role="provider"><Editor/></Guard>}/>
    <Route path="/admin" element={<Guard role="admin"><Admin/></Guard>}/>
-   <Route path="/how-it-works" element={<><h1>{tr("How it works")}</h1><Steps/><h2>{tr("Trust and safety")}</h2><p>{tr("This is a prototype: identity verification, payments and reviews are simulated. A real service would verify ID before publishing a provider.")}</p></>}/>
+   <Route path="/how-it-works" element={<><h1>{tr("How it works")}</h1><Steps/><h2>{tr("Trust and safety")}</h2><p>{tr("This is a prototype: payments are simulated. Providers upload their national identity card and an administrator reviews it before publication.")}</p></>}/>
    <Route path="*" element={<><h1>{tr("Page not found")}</h1><Link className="btn" to="/">{tr("Go home")}</Link></>}/>
   </Routes></main>
   <footer className="hero mt-10 text-blue-100 text-center p-6 text-sm">MRI9LA DZ demo. Providers, ratings and transactions are fictional. Data stays in this browser.</footer>

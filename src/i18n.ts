@@ -16,7 +16,6 @@ Choose a date and time, then send a request.|Choisissez la date et l’heure pui
 The provider accepts and you confirm.|Le prestataire accepte et vous confirmez.|يقبل مقدم الخدمة ثم تؤكد.
 After completion, leave a review.|Après la prestation, laissez un avis.|بعد إتمام العمل، اترك تقييماً.
 Trust and safety|Confiance et sécurité|الثقة والأمان
-This is a prototype: identity verification, payments and reviews are simulated. A real service would verify ID before publishing a provider.|Prototype : vérification d’identité, paiements et avis sont simulés. Un service réel vérifierait l’identité avant publication.|هذا نموذج أولي: التحقق من الهوية والدفع والتقييمات محاكاة. الخدمة الحقيقية تتحقق من الهوية قبل النشر.
 Page not found|Page introuvable|الصفحة غير موجودة
 Go home|Accueil|العودة للرئيسية
 MRI9LA DZ demo. Providers, ratings and transactions are fictional. Data stays in this browser.|Démo MRI9LA DZ. Prestataires, notes et transactions fictifs. Les données restent dans ce navigateur.|نسخة تجريبية. مقدمو الخدمات والتقييمات والمعاملات خيالية. تبقى البيانات في هذا المتصفح.
@@ -116,7 +115,6 @@ Custom quote|Sur devis|حسب الطلب
 Delete|Supprimer|حذف
 Delete this service?|Supprimer ce service ?|حذف هذه الخدمة؟
 Add service|Ajouter un service|إضافة خدمة
-Identity verification: not performed in this demo.|Vérification d’identité : non effectuée dans la démo.|التحقق من الهوية غير مفعل في هذه النسخة.
 Publish profile|Publier le profil|نشر الملف
 Profile published.|Profil publié.|تم نشر الملف.
 Admin demo|Administration (démo)|لوحة المدير التجريبية
@@ -169,17 +167,34 @@ Fictional demo profile serving nearby areas.|Profil fictif, intervient dans les 
 on-site visits, free advice|visites sur place, conseils gratuits|زيارات ميدانية، استشارة مجانية
 Sat–Thu, 09:00–17:00|Sam–jeu, 09:00–17:00|السبت – الخميس، 09:00–17:00
 Standard service|Prestation standard|خدمة عادية
+National identity card (both sides)|Carte d’identité nationale (recto et verso)|بطاقة التعريف الوطنية (الوجهان)
+Front side|Recto|الوجه الأمامي
+Back side|Verso|الوجه الخلفي
+Required. Your profile appears only after the card is checked.|Obligatoire. Le profil apparaît après vérification de la carte.|إجباري. لا يظهر ملفك إلا بعد التحقق من البطاقة.
+Demo only: use a sample image, not your real card. Pictures stay in this browser and are deleted after review.|Démo : utilisez une image d’exemple, pas votre vraie carte. Les images restent dans ce navigateur et sont supprimées après examen.|نسخة تجريبية: استعمل صورة نموذجية وليس بطاقتك الحقيقية. تبقى الصور في هذا المتصفح وتحذف بعد المراجعة.
+Choose a JPG, PNG or WebP picture under 8 MB.|Choisissez une image JPG, PNG ou WebP de moins de 8 Mo.|اختر صورة JPG أو PNG أو WebP أقل من 8 ميغابايت.
+Upload both sides of your national identity card.|Ajoutez les deux faces de votre carte d’identité nationale.|حمّل وجهي بطاقة التعريف الوطنية.
+The front and back must be two different pictures.|Le recto et le verso doivent être deux images différentes.|يجب أن تكون صورة الوجه مختلفة عن صورة الظهر.
+Submit for verification|Envoyer pour vérification|إرسال للتحقق
+Profile submitted. It appears after your identity card is verified.|Profil envoyé. Il apparaîtra après vérification de votre carte.|تم إرسال الملف. سيظهر بعد التحقق من بطاقتك.
+Identity verified|Identité vérifiée|تم التحقق من الهوية
+Identity check pending|Vérification en attente|التحقق من الهوية قيد الانتظار
+Identity rejected. Upload clearer pictures.|Identité refusée. Ajoutez des images plus nettes.|تم رفض الهوية. حمّل صوراً أوضح.
+Identity not submitted. Your profile is hidden.|Identité non envoyée. Votre profil est masqué.|لم ترسل بطاقة الهوية. ملفك مخفي.
+Identity checks|Vérifications d’identité|التحقق من الهوية
+No requests waiting.|Aucune demande en attente.|لا توجد طلبات.
+Approve|Approuver|موافقة
+Service providers must upload both sides of their national identity card before their profile appears.|Les prestataires doivent ajouter les deux faces de leur carte d’identité nationale pour être visibles.|على مقدمي الخدمات تحميل وجهي بطاقة التعريف الوطنية قبل ظهور ملفهم.
+This is a prototype: payments are simulated. Providers upload their national identity card and an administrator reviews it before publication.|Prototype : les paiements sont simulés. Les prestataires envoient leur carte d’identité nationale, vérifiée par un administrateur avant publication.|هذا نموذج أولي: الدفع محاكاة. يرسل مقدمو الخدمات بطاقة التعريف الوطنية ويراجعها المدير قبل النشر.
 Electrician|Électricien|كهربائي
 Plumber|Plombier|سبّاك
 Tutor|Tuteur|مدرس خصوصي
-Teacher|Enseignant|أستاذ
 Painter|Peintre|دهّان
 Tailor|Tailleur|خياط
 Mechanic|Mécanicien|ميكانيكي
 Photographer|Photographe|مصور
 Builder|Maçon|بنّاء
 Cleaner|Agent de nettoyage|عامل نظافة
-IT specialist|Informaticien|مختص إعلام آلي
 Graphic designer|Graphiste|مصمم غرافيك`
 const D:Record<string,string[]>=Object.fromEntries(rows.split('\n').map(r=>{const[k,...v]=r.split('|');return[k,v]}))
 'أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة'.split(',').forEach((a,i)=>D[WILAYAS[i]]=[WILAYAS[i],a])

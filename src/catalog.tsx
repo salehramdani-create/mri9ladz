@@ -4,7 +4,7 @@ import {useNavigate} from 'react-router-dom'
 import {CalendarCheck,Zap,Droplet,BookOpen,GraduationCap,Paintbrush,Scissors,Car,Camera,Hammer,Sparkles,Laptop,PenTool,Wrench,Heart,Star,MapPin,Search,ShieldCheck} from 'lucide-react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {useApp} from './ctx'
-import {Provider,dzd} from './data'
+import {Provider,dzd,visible} from './data'
 import {Wilaya,score} from './market'
 const low=(p:Provider)=>Math.min(...p.services.map(s=>s.price))
 export const icons:Record<string,typeof Zap>={Electrician:Zap,Plumber:Droplet,Tutor:BookOpen,Teacher:GraduationCap,Painter:Paintbrush,Tailor:Scissors,Mechanic:Car,Photographer:Camera,Builder:Hammer,Cleaner:Sparkles,'IT specialist':Laptop,'Graphic designer':PenTool}
@@ -29,7 +29,7 @@ export function Services(){const{db}=useApp();const[sp]=useSearchParams();const 
  const[f,setF]=useState({...empty,q:sp.get('q')||'',job:sp.get('job')||'',w:sp.get('wilaya')||''});const[all,setAll]=useState(false)
  // typing a search clears the category, and picking a category clears the search, so they never conflict
  const up=(k:keyof typeof empty,v:string)=>setF(o=>({...o,...(k==='q'?{job:''}:k==='job'?{q:''}:{}),[k]:v}))
- const active=db.providers.filter(p=>p.active);const jobs=[...new Set(active.map(p=>p.job))]
+ const active=db.providers.filter(visible);const jobs=[...new Set(active.map(p=>p.job))]
  const match=(p:Provider)=>{const hay=norm([p.name,p.job,tr(p.job),p.town,p.wilaya,tr(p.wilaya),...p.services.map(s=>s.title)].join(' '));return norm(f.q).split(/\s+/).every(t=>hay.includes(t))}
  const list=active.filter(p=>match(p)&&(!f.job||p.job===f.job)&&(!f.w||p.wilaya===f.w)&&norm(p.town).includes(norm(f.town))&&low(p)>=+f.min&&(!f.max||low(p)<=+f.max)&&score(p,db.bookings).avg>=+f.rating)
   .sort((a,b)=>f.sort==='low'?low(a)-low(b):f.sort==='high'?low(b)-low(a):f.sort==='years'?b.years-a.years:score(b,db.bookings).avg-score(a,db.bookings).avg)
@@ -61,5 +61,5 @@ export function Home(){const{db}=useApp();const nav=useNavigate()
   <div className="hidden gap-3 lg:grid">{jobs.slice(0,4).map((j,i)=>tile(j,'border border-white/20 bg-white/10 '+(i%2?'ms-10':'me-10')))}</div></section>
  <h2>{tr("Popular categories")}</h2><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{jobs.map(j=>tile(j,'text-white shadow-md bg-gradient-to-br '+hue(j)))}</div>
  <Steps/>
- <h2>{tr("Featured providers")}</h2><p className="text-muted">{tr("Fictional sample profiles.")}</p><Cards list={db.providers.filter(p=>p.active).slice(0,6)}/>
- <section className="hero mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl p-8 text-white"><b className="text-xl">{tr("Offer your skills")}</b><Link className="btn" to="/register">{tr("Become a provider")}</Link></section></>}
+ <h2>{tr("Featured providers")}</h2><p className="text-muted">{tr("Fictional sample profiles.")}</p><Cards list={db.providers.filter(visible).slice(0,6)}/>
+ <section className="hero mt-8 flex flex-wrap items-center justify-between gap-4 rounded-3xl p-8 text-white"><b className="text-xl">{tr("Offer your skills")}</b><Link className="btn" to="/register?role=provider">{tr("Become a provider")}</Link></section></>}
